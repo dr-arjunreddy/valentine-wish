@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Forever Us ❤️</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600&family=Dancing+Script:wght@400;600;700&family=Pacifico&family=Sacramento&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  overflow: hidden;
+  height: 100vh;
+  width: 100vw;
+}
+
+/* Slide Container */
+.slide {
+  height: 100vh;
+  width: 100%;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+  padding: 20px;
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+
+.slide.active {
+  display: flex;
+  animation: fadeIn 1s ease-in;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Beautiful Gradient Backgrounds */
+.bg1 {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.bg2 {
+  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+}
+
+.bg3 {
+  background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+}
+
+.bg4 {
+  background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+}
+
+.bg5 {
+  background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+}
+
+/* Rose Petals Animation */
+.petal {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background: radial-gradient(circle, #ff6b9d, #c44569);
+  border-radius: 50% 0 50% 0;
+  opacity: 0.8;
+  animation: fall linear infinite;
+  box-shadow: 0 0 10px rgba(255, 107, 157, 0.5);
+}
+
+@keyframes fall {
+  0% {
+    top: -10%;
+    transform: rotate(0deg) translateX(0);
+  }
+  100% {
+    top: 110%;
+    transform: rotate(360deg) translateX(100px);
+  }
+}
+
+/* Content Styling */
+.love-title {
+  font-family: 'Great Vibes', cursive;
+  font-size: 3.5rem;
+  margin-bottom: 30px;
+  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);
+  animation: glow 2s ease-in-out infinite;
+}
+
+@keyframes glow {
+  0%, 100% { text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3); }
+  50% { text-shadow: 0 0 20px rgba(255, 255, 255, 0.8), 0 0 30px rgba(255, 255, 255, 0.6); }
+}
+
+/* Page 1 - Typing Effect */
+.typing-container {
+  font-size: 1.8rem;
+  font-weight: 500;
+  line-height: 1.8;
+  max-width: 90%;
+  text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.4);
+}
+
+#typeText {
+  display: inline-block;
+  border-right: 3px solid white;
+  animation: blink 0.7s step-end infinite;
+}
+
+@keyframes blink {
+  50% { border-color: transparent; }
+}
+
+/* Page 2 - Quote Box */
+.quote-box {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  padding: 30px;
+  border-radius: 25px;
+  font-size: 1.1rem;
+  line-height: 1.8;
+  max-width: 90%;
+  max-height: 80vh;
+  overflow-y: auto;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+/* Page 3 - Languages */
+.languages {
+  max-width: 90%;
+}
+
+.languages span {
+  display: block;
+  font-family: 'Dancing Script', cursive;
+  font-size: 2rem;
+  margin: 15px 0;
+  text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.4);
+  animation: slideIn 0.8s ease-out forwards;
+  opacity: 0;
+}
+
+.languages span:nth-child(1) { animation-delay: 0.2s; }
+.languages span:nth-child(2) { animation-delay: 0.4s; }
+.languages span:nth-child(3) { animation-delay: 0.6s; }
+.languages span:nth-child(4) { animation-delay: 0.8s; }
+.languages span:nth-child(5) { animation-delay: 1s; }
+.languages span:nth-child(6) { animation-delay: 1.2s; }
+.languages span:nth-child(7) { animation-delay: 1.4s; }
+.languages span:nth-child(8) { animation-delay: 1.6s; }
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Page 4 - Time Box */
+.time-box {
+  font-size: 1.5rem;
+  line-height: 2;
+  font-weight: 500;
+  text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.4);
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(8px);
+  padding: 40px;
+  border-radius: 20px;
+  max-width: 90%;
+}
+
+/* Page 5 - Final Message */
+.final-msg {
+  font-family: 'Sacramento', cursive;
+  font-size: 2rem;
+  line-height: 1.8;
+  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+  max-width: 90%;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(8px);
+  padding: 40px;
+  border-radius: 20px;
+}
+
+/* Navigation Arrow */
+.nav-arrow {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 60px;
+  background: rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(10px);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  border: 2px solid rgba(255, 255, 255, 0.5);
+  z-index: 1000;
+  animation: bounce 2s infinite;
+}
+
+.nav-arrow:hover {
+  background: rgba(255, 255, 255, 0.5);
+  transform: translateX(-50%) scale(1.1);
+}
+
+.nav-arrow svg {
+  width: 30px;
+  height: 30px;
+  fill: white;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+}
+
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% {
+    transform: translateX(-50%) translateY(0);
+  }
+  40% {
+    transform: translateX(-50%) translateY(-10px);
+  }
+  60% {
+    transform: translateX(-50%) translateY(-5px);
+  }
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+  .love-title {
+    font-size: 2.5rem;
+  }
+  
+  .typing-container {
+    font-size: 1.3rem;
+  }
+  
+  .quote-box {
+    font-size: 0.95rem;
+    padding: 20px;
+  }
+  
+  .languages span {
+    font-size: 1.5rem;
+    margin: 10px 0;
+  }
+  
+  .time-box {
+    font-size: 1.2rem;
+    padding: 25px;
+  }
+  
+  .final-msg {
+    font-size: 1.5rem;
+    padding: 25px;
+  }
+}
+
+@media (max-width: 480px) {
+  .love-title {
+    font-size: 2rem;
+  }
+  
+  .typing-container {
+    font-size: 1.1rem;
+  }
+  
+  .quote-box {
+    font-size: 0.85rem;
+    padding: 15px;
+  }
+  
+  .languages span {
+    font-size: 1.2rem;
+  }
+  
+  .time-box {
+    font-size: 1rem;
+    padding: 20px;
+  }
+  
+  .final-msg {
+    font-size: 1.2rem;
+    padding: 20px;
+  }
+}
+
+/* Scrollbar Styling */
+.quote-box::-webkit-scrollbar {
+  width: 8px;
+}
+
+.quote-box::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+}
+
+.quote-box::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.5);
+  border-radius: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Slide 1: Introduction with Typing Effect -->
+<div class="slide bg1 active">
+  <div class="love-title">My Forever ❤️</div>
+  <div class="typing-container">
+    <div id="typeText"></div>
+  </div>
+</div>
+
+<!-- Slide 2: Valentine's Day Message -->
+<div class="slide bg2">
+  <div class="love-title">Happy Valentine's Day My Love 💝</div>
+  <div class="quote-box">
+    "In a world filled with selfish hearts—where sometimes people don't even care for their own parents—I found my greatest blessing: a soulmate with a pure heart ❤️ deeply connected to mine 💓<br><br>
+    
+    Chala sarlu anipistundi… nen em punyam 🥰 chesukunano, intha manchi, pure-hearted person na husband 🤗 ga na life loki vachadu ani.<br><br>
+    
+    Thank you for coming into my life, Arjun bangaram 🤍<br><br>
+    
+    I will always be proud 👏 to say that my husband is a doctor ❤️—a man who saves countless lives with not just his hands, but with his kind 🤍 and compassionate heart ❤️<br><br>
+    
+    Proud of you always, hubby.<br>
+    Until my last breath, I will love you endlessly ❤️<br><br>
+    
+    Forever yours—as your wife and as Chinna's mom 😍"
+  </div>
+</div>
+
+<!-- Slide 3: I Love You in 8 Languages -->
+<div class="slide bg3">
+  <div class="love-title">I Love You 💕</div>
+  <div class="languages">
+    <span>నేను నిన్ను ప్రేమిస్తున్నాను ❤️ (Telugu)</span>
+    <span>मैं तुमसे प्यार करती हूँ 💖 (Hindi)</span>
+    <span>I Love You 💘 (English)</span>
+    <span>ನಾನು ನಿನ್ನನ್ನು ಪ್ರೀತಿಸುತ್ತೇನೆ 💓 (Kannada)</span>
+    <span>நான் உன்னை காதலிக்கிறேன் 💗 (Tamil)</span>
+    <span>ഞാൻ നിന്നെ സ്നേഹിക്കുന്നു 💞 (Malayalam)</span>
+    <span>मी तुझ्यावर प्रेम करते 💕 (Marathi)</span>
+    <span>Te Amo ❤️ (Spanish)</span>
+  </div>
+</div>
+
+<!-- Slide 4: Love Journey Timeline -->
+<div class="slide bg4">
+  <div class="love-title">Our Love Journey 🫶</div>
+  <div class="time-box">
+    ⏳ Oct 16, 2024 - 11:30 AM<br>
+    ❤️ to ❤️<br>
+    Feb 14, 2026 - 12:00 AM<br><br>
+    
+    <div id="timeCalculation" style="font-size: 1.8rem; font-weight: 600; margin: 20px 0; color: #ffe14d; text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);"></div>
+    
+    <div style="font-size: 2rem; font-family: 'Great Vibes', cursive; color: #ffeb3b; text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.6); margin-top: 25px; line-height: 1.6;">
+      Forever you're mine and I am yours bangaram 💖
+    </div>
+    
+    <div style="margin-top: 20px;">
+    "You're connected to my heart, love 🫶<br>
+    Until my last breath, hubby ❤️<br>
+    You're my world 💖"
+    </div>
+  </div>
+</div>
+
+<!-- Slide 5: Final Promise -->
+<div class="slide bg5">
+  <div class="final-msg">
+    Thank you for coming into my life, my dear soulmate 😍<br><br>
+    
+    I promise you—I love you endlessly and purely as your wife (Amma) 🤍<br><br>
+    
+    Your happiness is my happiness, kanna 💖
+  </div>
+</div>
+
+<!-- Navigation Arrow -->
+<div class="nav-arrow" onclick="nextSlide()">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+    <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/>
+  </svg>
+</div>
+
+<script>
+// Slide Navigation
+let slides = document.querySelectorAll('.slide');
+let currentIndex = 0;
+
+function nextSlide() {
+  slides[currentIndex].classList.remove('active');
+  currentIndex = (currentIndex + 1) % slides.length;
+  slides[currentIndex].classList.add('active');
+  
+  // Create new petals for new slide
+  createPetals(slides[currentIndex]);
+}
+
+// Typing Effect for Slide 1
+let text = `Dr. Arjun Reddy 💖\nH/o: Spoorthi Reddy`;
+let charIndex = 0;
+let typeElement = document.getElementById("typeText");
+
+function typeWriter() {
+  if (charIndex < text.length) {
+    let char = text.charAt(charIndex);
+    if (char === '\n') {
+      typeElement.innerHTML += '<br>';
+    } else {
+      typeElement.innerHTML += char;
+    }
+    charIndex++;
+    setTimeout(typeWriter, 100);
+  } else {
+    // Remove blinking cursor after typing is complete
+    setTimeout(() => {
+      typeElement.style.borderRight = 'none';
+    }, 500);
+  }
+}
+
+// Start typing on page load
+window.addEventListener('load', () => {
+  setTimeout(typeWriter, 500);
+  calculateTimeDifference();
+});
+
+// Calculate Time Difference
+function calculateTimeDifference() {
+  const startDate = new Date('October 16, 2024 11:30:00');
+  const endDate = new Date('February 14, 2026 00:00:00');
+  
+  const diffInMs = endDate - startDate;
+  
+  const days = Math.floor(diffInMs / (1000 * 60 * 60 * 24));
+  const hours = Math.floor((diffInMs % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+  const minutes = Math.floor((diffInMs % (1000 * 60 * 60)) / (1000 * 60));
+  
+  const timeCalcElement = document.getElementById('timeCalculation');
+  if (timeCalcElement) {
+    timeCalcElement.innerHTML = `📅 ${days} Days | ⏰ ${hours} Hours | ⏱️ ${minutes} Minutes`;
+  }
+}
+
+// Rose Petals Function
+function createPetals(container) {
+  // Clear existing petals
+  const existingPetals = container.querySelectorAll('.petal');
+  existingPetals.forEach(petal => petal.remove());
+  
+  // Create new petals
+  for (let i = 0; i < 20; i++) {
+    setTimeout(() => {
+      const petal = document.createElement('div');
+      petal.className = 'petal';
+      petal.style.left = Math.random() * 100 + '%';
+      petal.style.animationDuration = (Math.random() * 3 + 4) + 's';
+      petal.style.animationDelay = Math.random() * 2 + 's';
+      petal.style.opacity = Math.random() * 0.5 + 0.3;
+      container.appendChild(petal);
+    }, i * 200);
+  }
+}
+
+// Initialize petals for first slide
+createPetals(slides[0]);
+
+// Create petals when slide changes
+slides.forEach((slide, index) => {
+  if (index === 0) return; // Already created for first slide
+  
+  const observer = new MutationObserver((mutations) => {
+    mutations.forEach((mutation) => {
+      if (mutation.target.classList.contains('active')) {
+        createPetals(slide);
+      }
+    });
+  });
+  
+  observer.observe(slide, {
+    attributes: true,
+    attributeFilter: ['class']
+  });
+});
+
+// Touch support for mobile
+let touchStartY = 0;
+let touchEndY = 0;
+
+document.addEventListener('touchstart', (e) => {
+  touchStartY = e.changedTouches[0].screenY;
+});
+
+document.addEventListener('touchend', (e) => {
+  touchEndY = e.changedTouches[0].screenY;
+  handleSwipe();
+});
+
+function handleSwipe() {
+  if (touchStartY - touchEndY > 50) {
+    // Swipe up
+    nextSlide();
+  }
+}
+</script>
+
+</body>
+</html>
